@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FCVD Technology | Flame Chemical Vapour Deposition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ... (keep all your existing CSS styles) ... */
+        :root {
+            --primary-blue: #0f172a;
+            --flame-orange: #f97316;
+            --flame-red: #dc2626;
+            --nano-cyan: #06b6d4;
+            --accent-gold: #fbbf24;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, .display-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .flame-bg {
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(249, 115, 22, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(220, 38, 38, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(6, 182, 212, 0.1) 0%, transparent 50%),
+                linear-gradient(to bottom, #020617, #0f172a);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+        
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.4;
+        }
+        
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .glass-card:hover {
+            border-color: rgba(249, 115, 22, 0.3);
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #f97316 0%, #fbbf24 50%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .gradient-text-blue {
+            background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .module-card {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .module-card:hover::before {
+            left: 100%;
+        }
+        
+        .pub-card {
+            border-left: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .pub-card:hover {
+            border-left-color: #f97316;
+            background: rgba(249, 115, 22, 0.05);
+            padding-left: 1.5rem;
+        }
+        
+        .award-badge {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(245, 158, 11, 0.05));
+            border: 1px solid rgba(251, 191, 36, 0.3);
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -5px;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #f97316;
+            border: 2px solid #020617;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f97316;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #f97316 0%, #dc2626 100%);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(249, 115, 22, 0.4);
+        }
+        
+        .btn-secondary {
+            border: 1px solid rgba(6, 182, 212, 0.5);
+            color: #06b6d4;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(6, 182, 212, 0.1);
+            border-color: #06b6d4;
+        }
+        
+        .patent-card {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(59, 130, 246, 0.05));
+            border: 1px solid rgba(6, 182, 212, 0.3);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .img-zoom {
+            overflow: hidden;
+        }
+        .img-zoom img {
+            transition: transform 0.5s ease;
+        }
+        .img-zoom:hover img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Background Elements -->
+    <div class="flame-bg"></div>
+    <canvas id="particles" class="particles"></canvas>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-card border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-4">
+                    <!-- UTM Logo - UPDATED PATH -->
+                    <div class="h-12 w-auto bg-white rounded-lg p-1.5 flex items-center justify-center shadow-lg">
+                        <img src="./images/utm-logo.png" alt="UTM Logo" class="h-full w-auto object-contain">
+                    </div>
+                    <div>
+                        <span class="text-xl font-bold display-font text-white block leading-tight">FCVD Technology</span>
+                        <span class="text-[10px] text-gray-400 block tracking-wider uppercase">HiREF Lab • UTM</span>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#technology" class="text-sm font-medium text-gray-300 hover:text-orange-400 transition-colors">Technology</a>
+                    <a href="#rig" class="text-sm font-medium text-gray-300 hover:text-orange-400 transition-colors">FCVD Rig</a>
+                    <a href="#publications" class="text-sm font-medium text-gray-300 hover:text-orange-400 transition-colors">Research</a>
+                    <a href="#awards" class="text-sm font-medium text-gray-300 hover:text-orange-400 transition-colors">Awards</a>
+                    <a href="#alumni" class="text-sm font-medium text-gray-300 hover:text-orange-400 transition-colors">Alumni</a>
+                </div>
+
+                <button class="md:hidden text-gray-300" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass-card border-t border-white/10">
+            <div class="px-4 pt-2 pb-3 space-y-1">
+                <a href="#technology" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-orange-400">Technology</a>
+                <a href="#rig" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-orange-400">FCVD Rig</a>
+                <a href="#publications" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-orange-400">Research</a>
+                <a href="#awards" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-orange-400">Awards</a>
+                <a href="#alumni" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-orange-400">Alumni</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <!-- UTM Landscape Background - UPDATED PATH -->
+        <div class="absolute inset-0 z-0">
+            <img src="./images/utm-campus.png" alt="UTM Johor Bahru" class="w-full h-full object-cover opacity-150">
+            <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/95 to-slate-950/70"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/80"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="inline-flex items-center px-4 py-2 rounded-full glass-card border border-orange-500/30 text-orange-400 text-sm font-medium">
+                        <span class="flex h-2 w-2 rounded-full bg-orange-400 mr-2 animate-pulse"></span>
+                        Net-Zero Thermochemical Innovation
+                    </div>
+                    
+                    <h1 class="text-5xl lg:text-7xl font-bold leading-tight display-font drop-shadow-lg">
+                        Transforming Carbon into 
+                        <span class="gradient-text">High-Value Nanomaterials</span>
+                    </h1>
+                    
+                    <p class="text-lg text-gray-300 leading-relaxed max-w-xl drop-shadow-md">
+                        Flame Chemical Vapour Deposition (FCVD) is an advanced technology that converts natural gas into carbon nanotubes and clean hydrogen simultaneously. Turning carbon emissions into assets for a sustainable future.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#technology" class="btn-primary px-8 py-4 rounded-full text-white font-semibold flex items-center gap-2">
+                            Explore Technology
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#publications" class="btn-secondary px-8 py-4 rounded-full font-semibold flex items-center gap-2">
+                            View Research
+                            <i data-lucide="book-open" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-6 pt-8 border-t border-white/10">
+                        <div>
+                            <div class="stat-number text-3xl">95%</div>
+                            <div class="text-sm text-gray-400 mt-1">Purity Achieved</div>
+                        </div>
+                        <div>
+                            <div class="stat-number text-3xl">10-30<span class="text-lg text-gray-400">nm</span></div>
+                            <div class="text-sm text-gray-400 mt-1">CNT Diameter</div>
+                        </div>
+                        <div>
+                            <div class="stat-number text-3xl">2x</div>
+                            <div class="text-sm text-gray-400 mt-1">Products: H₂ + CNT</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="relative w-full aspect-square max-w-lg mx-auto">
+                        <!-- Animated FCVD Process Diagram -->
+                        <div class="relative w-full h-full glass-card rounded-3xl p-8 flex flex-col justify-between border border-orange-500/20 shadow-2xl bg-slate-900/60">
+                            <!-- Input Side -->
+                            <div class="flex justify-between items-start">
+                                <div class="text-center space-y-2">
+                                    <div class="w-16 h-16 rounded-2xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center mx-auto">
+                                        <i data-lucide="flame" class="w-8 h-8 text-orange-400"></i>
+                                    </div>
+                                    <div class="text-sm font-semibold">Natural Gas</div>
+                                    <div class="text-xs text-gray-500">CH₄, C₂H₆</div>
+                                </div>
+                                
+                                <div class="text-center space-y-2">
+                                    <div class="w-16 h-16 rounded-2xl bg-purple-500/20 border border-purple-400/30 flex items-center justify-center mx-auto">
+                                        <i data-lucide="atom" class="w-8 h-8 text-purple-400"></i>
+                                    </div>
+                                    <div class="text-sm font-semibold">Catalyst</div>
+                                    <div class="text-xs text-gray-500">Ni, Transition Metals</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Process Center -->
+                            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                                <div class="w-32 h-32 rounded-full bg-gradient-to-br from-orange-500/20 to-red-600/20 border-2 border-orange-500/50 flex items-center justify-center animate-pulse shadow-[0_0_30px_rgba(249,115,22,0.3)]">
+                                    <div class="text-center">
+                                        <div class="text-xs font-bold text-orange-400">THERMO</div>
+                                        <div class="text-xs font-bold text-orange-400">CATALYTIC</div>
+                                        <div class="text-[10px] text-gray-400 mt-1">800-1100K</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Output Side -->
+                            <div class="flex justify-between items-end">
+                                <div class="text-center space-y-2">
+                                    <div class="w-16 h-16 rounded-2xl bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center mx-auto">
+                                        <i data-lucide="droplets" class="w-8 h-8 text-cyan-400"></i>
+                                    </div>
+                                    <div class="text-sm font-semibold">Blue H₂</div>
+                                    <div class="text-xs text-gray-500">Clean Fuel</div>
+                                </div>
+                                
+                                <div class="text-center space-y-2">
+                                    <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center mx-auto">
+                                        <i data-lucide="hexagon" class="w-8 h-8 text-emerald-400"></i>
+                                    </div>
+                                    <div class="text-sm font-semibold">CNT</div>
+                                    <div class="text-xs text-gray-500">Carbon Nanotubes</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Connecting Lines (SVG) -->
+                            <svg class="absolute inset-0 w-full h-full pointer-events-none" style="z-index: -1;">
+                                <defs>
+                                    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                        <polygon points="0 0, 10 3, 0 6" fill="#f97316" opacity="0.5"/>
+                                    </marker>
+                                </defs>
+                                <line x1="25%" y1="20%" x2="40%" y2="45%" stroke="#f97316" stroke-width="2" opacity="0.3" marker-end="url(#arrowhead)"/>
+                                <line x1="75%" y1="20%" x2="60%" y2="45%" stroke="#a855f7" stroke-width="2" opacity="0.3" marker-end="url(#arrowhead)"/>
+                                <line x1="50%" y1="55%" x2="25%" y2="80%" stroke="#06b6d4" stroke-width="2" opacity="0.3" marker-end="url(#arrowhead)"/>
+                                <line x1="50%" y1="55%" x2="75%" y2="80%" stroke="#10b981" stroke-width="2" opacity="0.3" marker-end="url(#arrowhead)"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Overview -->
+    <section id="technology" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4 display-font">
+                    From <span class="text-orange-400">Flame</span> to <span class="text-cyan-400">Future</span>
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">
+                    FlaSyn™ FCVD technology enables simultaneous production of hydrogen and carbon nanomaterials through controlled flame synthesis.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Carbon Capture -->
+                <div class="glass-card rounded-2xl p-8 module-card group">
+                    <div class="w-14 h-14 rounded-xl bg-orange-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="cloud-off" class="w-7 h-7 text-orange-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Carbon Valorization</h3>
+                    <p class="text-gray-400 mb-4">
+                        Instead of releasing CO₂, FCVD converts carbon into valuable nanomaterials—CNTs and graphene—transforming a liability into high-value products.
+                    </p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-orange-400"></i>
+                            100x stronger than steel
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-orange-400"></i>
+                            High electrical conductivity
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-orange-400"></i>
+                            Applications in energy storage
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Hydrogen Production -->
+                <div class="glass-card rounded-2xl p-8 module-card group">
+                    <div class="w-14 h-14 rounded-xl bg-cyan-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="zap" class="w-7 h-7 text-cyan-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Blue Hydrogen</h3>
+                    <p class="text-gray-400 mb-4">
+                        Simultaneous production of clean hydrogen fuel with minimal carbon footprint, ideal for gas turbines and fuel cells.
+                    </p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-cyan-400"></i>
+                            Zero CO₂ emissions
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-cyan-400"></i>
+                            Compatible with existing infrastructure
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-cyan-400"></i>
+                            Revenue generation potential
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Applications -->
+                <div class="glass-card rounded-2xl p-8 module-card group">
+                    <div class="w-14 h-14 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="layers" class="w-7 h-7 text-emerald-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Emerging Applications</h3>
+                    <p class="text-gray-400 mb-4">
+                        Advanced coatings, nanocomposites, semiconductors, and hydrogen storage solutions for next-generation industries.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-full bg-white/5 text-xs border border-white/10">Nanocomposites</span>
+                        <span class="px-3 py-1 rounded-full bg-white/5 text-xs border border-white/10">Semiconductors</span>
+                        <span class="px-3 py-1 rounded-full bg-white/5 text-xs border border-white/10">Energy Storage</span>
+                        <span class="px-3 py-1 rounded-full bg-white/5 text-xs border border-white/10">Nanofluids</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Market Chart Image - UPDATED PATH -->
+            <div class="mt-16 rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-white p-4 md:p-6">
+                <img src="./images/market-chart.png" alt="Carbon Nanomaterials Market Size 2023 to 2034" class="w-full h-auto rounded-lg">
+                <p class="text-center text-xs text-gray-500 mt-4 font-medium">Source: Precedence Research (2024) • Carbon Nanomaterials Market Projection</p>
+            </div>
+
+            <!-- Market Info Stats -->
+            <div class="mt-8 glass-card rounded-2xl p-8 border border-orange-500/20">
+                <div class="grid md:grid-cols-4 gap-8 text-center">
+                    <div>
+                        <div class="text-3xl font-bold text-orange-400 mb-1">$1.74B</div>
+                        <div class="text-sm text-gray-400">Asia-Pacific Market (2023)</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-cyan-400 mb-1">16.6%</div>
+                        <div class="text-sm text-gray-400">CNT CAGR (2024-2034)</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-purple-400 mb-1">17.2%</div>
+                        <div class="text-sm text-gray-400">Medical Segment Growth</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-emerald-400 mb-1">38%</div>
+                        <div class="text-sm text-gray-400">Regional Revenue Share</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FCVD Rig Section -->
+    <section id="rig" class="py-20 relative bg-gradient-to-b from-transparent to-slate-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-sm font-medium mb-4">
+                    <i data-lucide="cpu" class="w-4 h-4"></i>
+                    FlaSyn™ Technology
+                </div>
+                <h2 class="text-3xl md:text-5xl font-bold mb-4 display-font">
+                    FCVD Production System
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    State-of-the-art Flame-Assisted Chemical Vapor Deposition rig with modular design for scalable carbon nanotube production.
+                </p>
+            </div>
+
+            <!-- Rig Evolution Image - UPDATED PATH -->
+            <div class="mb-16 rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-white p-2 md:p-4">
+                <img src="./images/fcvd-rig.png" alt="FlaSyn FCVD Rig Evolution from 2015 to 2024" class="w-full h-auto rounded-xl">
+                <div class="px-4 py-3 bg-slate-50 rounded-lg mt-2">
+                    <p class="text-center text-sm font-semibold text-slate-700">FlaSyn™ Evolution: From Diffusion Flame (2015) to FCVD with In-situ Collection (2024)</p>
+                </div>
+            </div>
+
+            <!-- Modules Grid -->
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <!-- Module 1 -->
+                <div class="glass-card rounded-2xl p-6 border-t-4 border-purple-500 module-card">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400 font-bold text-xl">1</div>
+                        <i data-lucide="settings" class="w-6 h-6 text-purple-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Catalyst Delivery System</h3>
+                    <p class="text-gray-400 text-sm mb-4">
+                        Advanced deposition of catalyst on spherical beads with preheating capabilities for vaporized NiNO₃.
+                    </p>
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2 text-sm text-gray-300">
+                            <i data-lucide="check" class="w-4 h-4 text-purple-400"></i>
+                            Impregnation system
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-gray-300">
+                            <i data-lucide="check" class="w-4 h-4 text-purple-400"></i>
+                            Ceramic bead substrates
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-gray-300">
+                            <i data-lucide="check" class="w-4 h-4 text-purple-400"></i>
+                            Preheating control
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 2 -->
+                <div class="glass-card rounded-2xl p-6 border-t-4 border-orange-500 module-card">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="w-12 h-12 rounded-full bg-orange-500/20 flex items-center justify-center text-orange-400 font-bold text-xl">2</div>
+                        <i data-lucide="flame" class="w-6 h-6 text-orange-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">CNT Growth Chamber</h3>
+                    <p class="text-gray-400 text-sm mb-4">
+                        Temperature and flow regulation with real-time measurement of gas composition and growth conditions.
+                    </p>
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2 text-sm text-gray-300">
+                            <i data-lucide="check" class="w-4 h-4 text-orange-400"></i>
+                            800-1100K temperature range
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-gray-300">
+                            <i data-lucide="check" class="w-4 h-4 text-orange-400"></i>
+                            Real-time monitoring
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-gray-300">
+                            <i data-lucide="check" class="w-4 h-4 text-orange-400"></i>
+                            Water-assisted etching
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 3 -->
+                <div class="glass-card rounded-2xl p-6 border-t-4 border-cyan-500 module-card">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="w-12 h-12 rounded-full bg-cyan-500/20 flex items-center justify-center text-cyan-400 font-bold text-xl">3</div>
+                        <i data-lucide="container" class="w-6 h-6 text-cyan-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">CNT Collection System</h3>
+                    <p class="text-gray-400 text-sm mb-4">
+                        Pulsating air flow technology for flushing CNTs with integrated collection and fluidized bed separation.
+                    </p>
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2 text-sm text-gray-300">
+                            <i data-lucide="check" class="w-4 h-4 text-cyan-400"></i>
+                            Pulsating flow (up to 5Hz)
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-gray-300">
+                            <i data-lucide="check" class="w-4 h-4 text-cyan-400"></i>
+                            30% removal efficiency
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-gray-300">
+                            <i data-lucide="check" class="w-4 h-4 text-cyan-400"></i>
+                            Integrated collector
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technical Specs -->
+            <div class="glass-card rounded-2xl p-8">
+                <h3 class="text-2xl font-bold mb-6 display-font flex items-center gap-3">
+                    <i data-lucide="microscope" class="text-cyan-400"></i>
+                    Technical Specifications
+                </h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="p-4 rounded-xl bg-white/5">
+                        <div class="text-sm text-gray-500 mb-1">Purity</div>
+                        <div class="text-2xl font-bold text-white">~95%</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white/5">
+                        <div class="text-sm text-gray-500 mb-1">Diameter Range</div>
+                        <div class="text-2xl font-bold text-white">10-30 nm</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white/5">
+                        <div class="text-sm text-gray-500 mb-1">Growth Temperature</div>
+                        <div class="text-2xl font-bold text-white">800-1100 K</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white/5">
+                        <div class="text-sm text-gray-500 mb-1">Process Type</div>
+                        <div class="text-2xl font-bold text-white">Continuous</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publications Section -->
+    <section id="publications" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4 display-font">
+                    Key <span class="gradient-text-blue">Research</span> Publications
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    Pioneering research in flame synthesis, carbon nanotube growth mechanisms, and combustion modeling from UTM HiREF Laboratory.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Featured Publications -->
+                <div class="space-y-4">
+                    <h3 class="text-xl font-semibold text-orange-400 mb-6 flex items-center gap-2">
+                        <i data-lucide="flame" class="w-5 h-5"></i>
+                        Flame Synthesis & CNT Growth
+                    </h3>
+                    
+                    <div class="pub-card glass-card rounded-xl p-6 cursor-pointer">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="text-xs font-bold text-orange-400 bg-orange-400/10 px-2 py-1 rounded">ISI Q1</span>
+                            <span class="text-xs text-gray-500">2023</span>
+                        </div>
+                        <h4 class="font-bold text-white mb-2 leading-snug">Control of Morphology and Crystallinity of CNTs in Flame Synthesis with One-Dimensional Reaction Zone</h4>
+                        <p class="text-sm text-gray-400 mb-2">Beilstein Journal of Nanotechnology</p>
+                        <div class="text-xs text-gray-500">Corresponding Author</div>
+                    </div>
+
+                    <div class="pub-card glass-card rounded-xl p-6 cursor-pointer">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="text-xs font-bold text-orange-400 bg-orange-400/10 px-2 py-1 rounded">ISI Q3</span>
+                            <span class="text-xs text-gray-500">2021</span>
+                        </div>
+                        <h4 class="font-bold text-white mb-2 leading-snug">A Flame Structure Approach for Controlling Carbon Nanotube Growth in Flame Synthesis</h4>
+                        <p class="text-sm text-gray-400 mb-2">Combustion Science and Technology</p>
+                        <div class="text-xs text-gray-500">Corresponding Author • Cited by subsequent multiscale modeling studies</div>
+                    </div>
+
+                    <div class="pub-card glass-card rounded-xl p-6 cursor-pointer">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="text-xs font-bold text-blue-400 bg-blue-400/10 px-2 py-1 rounded">ISI Q1</span>
+                            <span class="text-xs text-gray-500">2020</span>
+                        </div>
+                        <h4 class="font-bold text-white mb-2 leading-snug">Effect of Fuel and Oxygen Concentration toward Catalyst Encapsulation in Water-Assisted Flame Synthesis of Carbon Nanotubes</h4>
+                        <p class="text-sm text-gray-400 mb-2">Combustion and Flame</p>
+                        <div class="text-xs text-gray-500">Corresponding Author • Water etching effects discovery</div>
+                    </div>
+
+                    <div class="pub-card glass-card rounded-xl p-6 cursor-pointer">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="text-xs font-bold text-blue-400 bg-blue-400/10 px-2 py-1 rounded">ISI Q2</span>
+                            <span class="text-xs text-gray-500">2019</span>
+                        </div>
+                        <h4 class="font-bold text-white mb-2 leading-snug">Growth Region Characterization of Carbon Nanotubes Synthesis in Heterogeneous Flame Environment with Wire-Based Macro-Image Analysis</h4>
+                        <p class="text-sm text-gray-400 mb-2">Diamond and Related Materials</p>
+                        <div class="text-xs text-gray-500">Corresponding Author • Novel WMA technique</div>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="text-xl font-semibold text-cyan-400 mb-6 flex items-center gap-2">
+                        <i data-lucide="zap" class="w-5 h-5"></i>
+                        Hydrogen & Combustion Systems
+                    </h3>
+                    
+                    <div class="pub-card glass-card rounded-xl p-6 cursor-pointer">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="text-xs font-bold text-cyan-400 bg-cyan-400/10 px-2 py-1 rounded">ISI Q2</span>
+                            <span class="text-xs text-gray-500">2023</span>
+                        </div>
+                        <h4 class="font-bold text-white mb-2 leading-snug">A Single-Step Chemistry Mechanism for Biogas Supersonic Combustion Velocity with Nitrogen Dilution</h4>
+                        <p class="text-sm text-gray-400 mb-2">Journal of Thermal Analysis and Calorimetry</p>
+                        <div class="text-xs text-gray-500">Co-Author • IF: 4.626</div>
+                    </div>
+
+                    <div class="pub-card glass-card rounded-xl p-6 cursor-pointer">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="text-xs font-bold text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded">Scopus</span>
+                            <span class="text-xs text-gray-500">2021</span>
+                        </div>
+                        <h4 class="font-bold text-white mb-2 leading-snug">Initiation Characteristics of Rotating Supersonic Combustion Engine</h4>
+                        <p class="text-sm text-gray-400 mb-2">Evergreen Joint Journal of Novel Carbon Resource Sciences & Green Asia Strategy</p>
+                        <div class="text-xs text-gray-500">Corresponding Author</div>
+                    </div>
+
+                    <div class="pub-card glass-card rounded-xl p-6 cursor-pointer">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="text-xs font-bold text-purple-400 bg-purple-400/10 px-2 py-1 rounded">Recent</span>
+                            <span class="text-xs text-gray-500">2024</span>
+                        </div>
+                        <h4 class="font-bold text-white mb-2 leading-snug">Effects of Local Temperature on Carbon Nanotubes Growth in Premixed Flame</h4>
+                        <p class="text-sm text-gray-400 mb-2">Materials Today: Proceedings</p>
+                        <div class="text-xs text-gray-500">Ibrahim & Mohd Yasin • Morphology manipulation via thermal control</div>
+                    </div>
+
+                    <div class="glass-card rounded-xl p-6 border border-orange-500/30 bg-orange-500/5">
+                        <h4 class="font-bold text-orange-400 mb-2 flex items-center gap-2">
+                            <i data-lucide="trending-up" class="w-4 h-4"></i>
+                            Research Impact
+                        </h4>
+                        <div class="grid grid-cols-2 gap-4 text-center">
+                            <div>
+                                <div class="text-2xl font-bold text-white">13</div>
+                                <div class="text-xs text-gray-400">ISI Journal Articles</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-white">24</div>
+                                <div class="text-xs text-gray-400">Scopus Indexed</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-white">Q1</div>
+                                <div class="text-xs text-gray-400">Top Quartile Papers</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-white">8</div>
+                                <div class="text-xs text-gray-400">H-Index (Scholar)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards & Patents -->
+    <section id="awards" class="py-20 relative bg-gradient-to-b from-slate-900/50 to-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <!-- Awards Column -->
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-8 display-font flex items-center gap-3">
+                        <i data-lucide="award" class="text-yellow-400"></i>
+                        Awards & Honors
+                    </h2>
+                    
+                    <div class="relative border-l-2 border-white/10 ml-4 space-y-8">
+                        <div class="timeline-item relative pl-8">
+                            <div class="glass-card rounded-xl p-6 award-badge">
+                                <div class="flex justify-between items-start mb-2">
+                                    <span class="text-yellow-400 font-bold">2023</span>
+                                    <span class="text-xs bg-yellow-500/20 text-yellow-300 px-2 py-1 rounded">International</span>
+                                </div>
+                                <h4 class="font-bold text-white mb-1">Best Paper Award</h4>
+                                <p class="text-sm text-gray-400">22nd Asia Simulation Conference 2023</p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item relative pl-8">
+                            <div class="glass-card rounded-xl p-6 award-badge">
+                                <div class="flex justify-between items-start mb-2">
+                                    <span class="text-yellow-400 font-bold">2023</span>
+                                    <span class="text-xs bg-orange-500/20 text-orange-300 px-2 py-1 rounded">National</span>
+                                </div>
+                                <h4 class="font-bold text-white mb-1">Bronze Award</h4>
+                                <p class="text-sm text-gray-400">24th Industrial Art and Technology Exhibition (INATEX)</p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item relative pl-8">
+                            <div class="glass-card rounded-xl p-6 award-badge">
+                                <div class="flex justify-between items-start mb-2">
+                                    <span class="text-yellow-400 font-bold">2022</span>
+                                    <span class="text-xs bg-yellow-500/20 text-yellow-300 px-2 py-1 rounded">International</span>
+                                </div>
+                                <h4 class="font-bold text-white mb-1">Best Paper Award</h4>
+                                <p class="text-sm text-gray-400">12th International Meeting on Advances in Thermofluids (IMAT)</p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item relative pl-8">
+                            <div class="glass-card rounded-xl p-6 award-badge">
+                                <div class="flex justify-between items-start mb-2">
+                                    <span class="text-yellow-400 font-bold">2022</span>
+                                    <span class="text-xs bg-gray-500/20 text-gray-300 px-2 py-1 rounded">National</span>
+                                </div>
+                                <h4 class="font-bold text-white mb-1">Silver Award</h4>
+                                <p class="text-sm text-gray-400">23rd Industrial Art and Technology Exhibition (INATEX)</p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item relative pl-8">
+                            <div class="glass-card rounded-xl p-6 award-badge">
+                                <div class="flex justify-between items-start mb-2">
+                                    <span class="text-yellow-400 font-bold">2021</span>
+                                    <span class="text-xs bg-purple-500/20 text-purple-300 px-2 py-1 rounded">UTM</span>
+                                </div>
+                                <h4 class="font-bold text-white mb-1">Anugerah Perkhidmatan Cemerlang</h4>
+                                <p class="text-sm text-gray-400">Citra Karisma Award for Excellent Service</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Patents Column -->
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-8 display-font flex items-center gap-3">
+                        <i data-lucide="file-badge" class="text-cyan-400"></i>
+                        Intellectual Property
+                    </h2>
+
+                    <div class="space-y-6">
+                        <div class="patent-card rounded-2xl p-8 relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-cyan-400/10 rounded-full -mr-16 -mt-16 blur-2xl"></div>
+                            
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-cyan-500/20 flex items-center justify-center">
+                                    <i data-lucide="droplets" class="w-6 h-6 text-cyan-400"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-cyan-400 font-semibold">PATENT FILED</div>
+                                    <div class="text-sm text-gray-400">PI2020001978</div>
+                                </div>
+                            </div>
+                            
+                            <h3 class="text-xl font-bold text-white mb-3">Water-Enhanced Flame Synthesis of Carbon Nanotubes</h3>
+                            <p class="text-gray-400 text-sm mb-4">
+                                Innovative method utilizing water vapor etching effects to enhance carbon nanotube purity and control amorphous carbon formation during flame synthesis.
+                            </p>
+                            
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-xs text-cyan-300">March 2020</span>
+                                <span class="px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-xs text-cyan-300">Flame Synthesis</span>
+                                <span class="px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-xs text-cyan-300">CNT Production</span>
+                            </div>
+                        </div>
+
+                        <div class="patent-card rounded-2xl p-8 relative overflow-hidden bg-gradient-to-br from-amber-500/10 to-orange-500/5 border-amber-500/30">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center">
+                                    <i data-lucide="copyright" class="w-6 h-6 text-amber-400"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-amber-400 font-semibold">COPYRIGHT GRANTED</div>
+                                    <div class="text-sm text-gray-400">AR2022J06293</div>
+                                </div>
+                            </div>
+                            
+                            <h3 class="text-xl font-bold text-white mb-3">Bare Wire Thermocouple Jig for Flame Temperature Measurement</h3>
+                            <p class="text-gray-400 text-sm mb-4">
+                                Specialized apparatus design for accurate temperature measurement in high-temperature flame synthesis environments.
+                            </p>
+                            
+                            <span class="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-xs text-amber-300">February 2023</span>
+                        </div>
+
+                        <div class="glass-card rounded-xl p-6 border border-white/10 mt-8">
+                            <h4 class="font-bold text-white mb-4 flex items-center gap-2">
+                                <i data-lucide="trophy" class="text-yellow-400 w-5 h-5"></i>
+                                Recognition Summary
+                            </h4>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="text-center p-3 rounded-lg bg-white/5">
+                                    <div class="text-2xl font-bold text-yellow-400">5</div>
+                                    <div class="text-xs text-gray-400">International Awards</div>
+                                </div>
+                                <div class="text-center p-3 rounded-lg bg-white/5">
+                                    <div class="text-2xl font-bold text-orange-400">4</div>
+                                    <div class="text-xs text-gray-400">National Awards</div>
+                                </div>
+                                <div class="text-center p-3 rounded-lg bg-white/5">
+                                    <div class="text-2xl font-bold text-purple-400">5</div>
+                                    <div class="text-xs text-gray-400">UTM Awards</div>
+                                </div>
+                                <div class="text-center p-3 rounded-lg bg-white/5">
+                                    <div class="text-2xl font-bold text-cyan-400">2</div>
+                                    <div class="text-xs text-gray-400">IP Filings</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alumni Section -->
+    <section id="alumni" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4 display-font">
+                    Research <span class="text-emerald-400">Alumni</span> & Team
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    Graduated researchers and PhD scholars from the High-Speed Reacting Flow Laboratory (HiREF) at Universiti Teknologi Malaysia.
+                </p>
+            </div>
+
+            <!-- Team Photos Gallery - UPDATED PATHS -->
+            <div class="grid md:grid-cols-2 gap-8 mb-16">
+                <div class="glass-card rounded-2xl overflow-hidden img-zoom group">
+                    <div class="relative h-72 overflow-hidden">
+                        <img src="./images/hiref-team.png" alt="HiREF Laboratory Team at UTM" class="w-full h-full object-cover object-top">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent opacity-80"></div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <h4 class="font-bold text-white text-lg">HiREF Laboratory Team</h4>
+                            <p class="text-sm text-gray-300">High-Speed Reacting Flow Laboratory, School of Mechanical Engineering, UTM</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl overflow-hidden img-zoom group">
+                    <div class="relative h-72 overflow-hidden">
+                        <img src="./images/alumni-dinner.png" alt="Research Team and Alumni Gathering" class="w-full h-full object-cover object-center">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent opacity-80"></div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <h4 class="font-bold text-white text-lg">Students, Collaborators & Staff</h4>
+                            <p class="text-sm text-gray-300">Research alumni gathering and team collaboration</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PhD Graduates -->
+            <div class="mb-12">
+                <h3 class="text-xl font-semibold text-white mb-6 flex items-center gap-2 border-b border-white/10 pb-4">
+                    <i data-lucide="graduation-cap" class="text-purple-400"></i>
+                    PhD Graduates
+                </h3>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="glass-card rounded-xl p-6 text-center group hover:border-purple-500/30 transition-all">
+                        <div class="w-20 h-20 rounded-full bg-gradient-to-br from-purple-500 to-blue-600 mx-auto mb-4 flex items-center justify-center text-2xl font-bold text-white">
+                            MT
+                        </div>
+                        <h4 class="font-bold text-white mb-1">Muhammad Thalhah<br>bin Zainal</h4>
+                        <p class="text-xs text-purple-400 mb-2">PhD Graduate 2021</p>
+                        <p class="text-sm text-gray-400 text-sm">Multiscale Modelling of CNT Growth in Nonpremixed Flames</p>
+                        <div class="mt-3 text-xs text-gray-500">Main Supervisor</div>
+                    </div>
+
+                    <div class="glass-card rounded-xl p-6 text-center group hover:border-purple-500/30 transition-all">
+                        <div class="w-20 h-20 rounded-full bg-gradient-to-br from-orange-500 to-red-600 mx-auto mb-4 flex items-center justify-center text-2xl font-bold text-white">
+                            NH
+                        </div>
+                        <h4 class="font-bold text-white mb-1">Norikhwan<br>bin Hamzah</h4>
+                        <p class="text-xs text-orange-400 mb-2">PhD Graduate 2020</p>
+                        <p class="text-sm text-gray-400 text-sm">Characterization of CNT Growth Region using Wire-Based Macro-Imaging</p>
+                        <div class="mt-3 text-xs text-gray-500">Main Supervisor</div>
+                    </div>
+
+                    <div class="glass-card rounded-xl p-6 text-center group hover:border-purple-500/30 transition-all">
+                        <div class="w-20 h-20 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 mx-auto mb-4 flex items-center justify-center text-2xl font-bold text-white">
+                            MN
+                        </div>
+                        <h4 class="font-bold text-white mb-1">Mohammad Nurizat<br>bin Rahman</h4>
+                        <p class="text-xs text-cyan-400 mb-2">PhD Graduate 2022</p>
+                        <p class="text-sm text-gray-400 text-sm">Numerical Analysis of Detonation Stability in RDE Fuelled with Biogas and Hydrogen</p>
+                        <div class="mt-3 text-xs text-gray-500">Co-Supervisor</div>
+                    </div>
+
+                    <div class="glass-card rounded-xl p-6 text-center group hover:border-purple-500/30 transition-all">
+                        <div class="w-20 h-20 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 mx-auto mb-4 flex items-center justify-center text-2xl font-bold text-white">
+                            RA
+                        </div>
+                        <h4 class="font-bold text-white mb-1">Raid Abid<br>Alwan</h4>
+                        <p class="text-xs text-emerald-400 mb-2">PhD Graduate 2016</p>
+                        <p class="text-sm text-gray-400 text-sm">Thermal and Fluid Flow Analysis of Swirling Flameless Combustion</p>
+                        <div class="mt-3 text-xs text-gray-500">Co-Supervisor</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Masters Graduates -->
+            <div class="mb-12">
+                <h3 class="text-xl font-semibold text-white mb-6 flex items-center gap-2 border-b border-white/10 pb-4">
+                    <i data-lucide="book-open" class="text-cyan-400"></i>
+                    Masters Graduates (MPhil/MSc)
+                </h3>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="glass-card rounded-xl p-5 flex items-center gap-4 hover:bg-white/5 transition-colors">
+                        <div class="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 font-bold">MA</div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Muhammad Amri bin Mazlan</h4>
+                            <p class="text-xs text-cyan-400">MPhil 2022</p>
+                            <p class="text-xs text-gray-500">Ignition Characterisation of Rotating Supersonic Combustion Engine</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-xl p-5 flex items-center gap-4 hover:bg-white/5 transition-colors">
+                        <div class="w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400 font-bold">LL</div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Lei Li</h4>
+                            <p class="text-xs text-cyan-400">MSc 2020</p>
+                            <p class="text-xs text-gray-500">Modeling of Chemical Vapour Deposition with Flame-Enhanced Technique</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-xl p-5 flex items-center gap-4 hover:bg-white/5 transition-colors">
+                        <div class="w-12 h-12 rounded-full bg-orange-500/20 flex items-center justify-center text-orange-400 font-bold">AR</div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Mohd Arif Fikri bin Rosli</h4>
+                            <p class="text-xs text-cyan-400">MSc 2018</p>
+                            <p class="text-xs text-gray-500">Synthesis of Carbon Nanotubes from Hydro-Carbon Rich Flames</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-xl p-5 flex items-center gap-4 hover:bg-white/5 transition-colors">
+                        <div class="w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold">SA</div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Aljabri Salman Abdulrahman J</h4>
+                            <p class="text-xs text-cyan-400">MSc 2018</p>
+                            <p class="text-xs text-gray-500">Modeling of Flame Synthesis of CNT in Counter-flow Flame</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-xl p-5 flex items-center gap-4 hover:bg-white/5 transition-colors">
+                        <div class="w-12 h-12 rounded-full bg-red-500/20 flex items-center justify-center text-red-400 font-bold">CK</div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Chen King Sing</h4>
+                            <p class="text-xs text-cyan-400">MSc 2017</p>
+                            <p class="text-xs text-gray-500">Prediction of Meso-Scale Combustion Using Different Turbulence Models</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-xl p-5 flex items-center gap-4 hover:bg-white/5 transition-colors">
+                        <div class="w-12 h-12 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-400 font-bold">HE</div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Heng Eik Woei</h4>
+                            <p class="text-xs text-cyan-400">MSc 2017</p>
+                            <p class="text-xs text-gray-500">Modelling Flame Synthesis of CNT with Counterflow Diffusion Flame</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Current PhD Candidates -->
+            <div>
+                <h3 class="text-xl font-semibold text-white mb-6 flex items-center gap-2 border-b border-white/10 pb-4">
+                    <i data-lucide="users" class="text-orange-400"></i>
+                    Current Research Candidates
+                </h3>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="glass-card rounded-lg p-4 border-l-2 border-orange-500">
+                        <h4 class="font-bold text-white text-sm">Muhammad Amirrul Amin Moen</h4>
+                        <p class="text-xs text-gray-400 mt-1">PhD Candidate</p>
+                        <p class="text-xs text-gray-500 mt-1">CNT Synthesis through Quasi-Pyrolysis in Diffusion Flame</p>
+                    </div>
+                    
+                    <div class="glass-card rounded-lg p-4 border-l-2 border-orange-500">
+                        <h4 class="font-bold text-white text-sm">Oyinbonogha Fred Agonga</h4>
+                        <p class="text-xs text-gray-400 mt-1">PhD Candidate</p>
+                        <p class="text-xs text-gray-500 mt-1">Upscaled Production of CNT in FCVD</p>
+                    </div>
+                    
+                    <div class="glass-card rounded-lg p-4 border-l-2 border-orange-500">
+                        <h4 class="font-bold text-white text-sm">Muhammad Hilmi bin Ibrahim</h4>
+                        <p class="text-xs text-gray-400 mt-1">PhD Candidate</p>
+                        <p class="text-xs text-gray-500 mt-1">Growth Control and Hydrophilic Functionalization of CNT</p>
+                    </div>
+                    
+                    <div class="glass-card rounded-lg p-4 border-l-2 border-cyan-500">
+                        <h4 class="font-bold text-white text-sm">Tarit Das</h4>
+                        <p class="text-xs text-gray-400 mt-1">MSc Candidate (2024)</p>
+                        <p class="text-xs text-gray-500 mt-1">Synthesis Upscaling of CNT using FCVD Computational Method</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-20 relative bg-gradient-to-t from-slate-900 to-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-3xl p-8 md:p-12 border border-orange-500/20 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
+                <div class="absolute bottom-0 left-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl -ml-20 -mb-20"></div>
+                
+                <div class="relative z-10 grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-3xl md:text-4xl font-bold mb-4 display-font">
+                            Collaborate with <span class="gradient-text">HiREF Lab</span>
+                        </h2>
+                        <p class="text-gray-400 mb-8">
+                            Interested in FCVD technology for carbon capture and utilization? Contact the High-Speed Reacting Flow Laboratory at UTM for research collaborations, technology licensing, or consultation.
+                        </p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center">
+                                    <i data-lucide="mail" class="w-5 h-5 text-orange-400"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-gray-500">Email</div>
+                                    <div class="text-white">mohdfairus@utm.my</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center">
+                                    <i data-lucide="globe" class="w-5 h-5 text-cyan-400"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-gray-500">Website</div>
+                                    <div class="text-white">people.utm.my/mohdfairus</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center">
+                                    <i data-lucide="map-pin" class="w-5 h-5 text-purple-400"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-gray-500">Location</div>
+                                    <div class="text-white">UTM Johor Bahru, Malaysia</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card rounded-2xl p-6 bg-white/5">
+                        <h3 class="text-lg font-bold mb-4 text-white">Research Expertise</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-2 rounded-lg bg-orange-500/10 border border-orange-500/30 text-orange-300 text-sm">Flame Synthesis</span>
+                            <span class="px-3 py-2 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-sm">Nanomaterial Synthesis</span>
+                            <span class="px-3 py-2 rounded-lg bg-purple-500/10 border border-purple-500/30 text-purple-300 text-sm">Combustion</span>
+                            <span class="px-3 py-2 rounded-lg bg-blue-500/10 border border-blue-500/30 text-blue-300 text-sm">Computational Fluid Dynamics</span>
+                            <span class="px-3 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm">Carbon Capture & Utilization</span>
+                            <span class="px-3 py-2 rounded-lg bg-red-500/10 border border-red-500/30 text-red-300 text-sm">Hydrogen Production</span>
+                        </div>
+                        
+                        <div class="mt-6 pt-6 border-t border-white/10">
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-gray-400">Lab established</span>
+                                <span class="text-white">2014</span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm mt-2">
+                                <span class="text-gray-400">Total Graduates</span>
+                                <span class="text-white">15+ Researchers</span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm mt-2">
+                                <span class="text-gray-400">Funding Secured</span>
+                                <span class="text-white">RM 1.8+ Million</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-12 bg-slate-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-4">
+                    <!-- UTM Footer Logo - UPDATED PATH -->
+                    <div class="h-12 w-auto bg-white rounded-lg p-1.5 flex items-center justify-center shadow-lg">
+                        <img src="./images/utm-logo.png" alt="UTM Logo" class="h-full w-auto object-contain">
+                    </div>
+                    <div>
+                        <span class="text-lg font-bold text-white block">FCVD Technology</span>
+                        <span class="text-xs text-gray-500 block">HiREF Lab, UTM</span>
+                    </div>
+                </div>
+                
+                <div class="text-center md:text-right text-sm text-gray-500">
+                    <p>© 2024 Universiti Teknologi Malaysia. High-Speed Reacting Flow Laboratory.</p>
+                    <p class="mt-1">FlaSyn™ Technology - Transforming Carbon into Value.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Particle Animation
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.size = Math.random() * 2;
+                this.opacity = Math.random() * 0.5;
+                this.color = Math.random() > 0.5 ? '249, 115, 22' : '6, 182, 212';
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+
+            draw() {
+                ctx.fillStyle = `rgba(${this.color}, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            resize();
+            for (let i = 0; i < 50; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            
+            particles.forEach((p1, i) => {
+                particles.slice(i + 1).forEach(p2 => {
+                    const dx = p1.x - p2.x;
+                    const dy = p1.y - p2.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (dist < 100) {
+                        ctx.strokeStyle = `rgba(249, 115, 22, ${0.1 * (1 - dist / 100)})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(p1.x, p1.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.stroke();
+                    }
+                });
+            });
+            
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resize);
+        init();
+        animate();
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.glass-card, .pub-card').forEach((el, i) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = `all 0.6s ease ${i * 0.1}s`;
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
